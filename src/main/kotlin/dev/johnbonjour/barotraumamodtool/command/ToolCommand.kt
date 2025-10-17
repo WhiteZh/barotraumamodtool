@@ -12,7 +12,7 @@ class ToolCommand : NoOpCliktCommand() {
     }
 
     override fun help(context: Context): String = """
-        Input should be in xml format and piped into this script.
+        Input should be in xml format and piped into the program.
         There should be exactly one element each layer until the layer of a group of <Item> is met.
         """.trimIndent()
 }
