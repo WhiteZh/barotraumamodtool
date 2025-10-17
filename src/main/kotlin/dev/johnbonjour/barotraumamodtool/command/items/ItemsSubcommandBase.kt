@@ -4,9 +4,10 @@ import com.github.ajalt.clikt.core.CliktCommand
 import com.github.ajalt.clikt.parameters.options.default
 import com.github.ajalt.clikt.parameters.options.help
 import com.github.ajalt.clikt.parameters.options.option
-import com.github.ajalt.clikt.parameters.types.int
+import com.github.ajalt.clikt.parameters.types.boolean
 import dev.johnbonjour.barotraumamodtool.Utils.BadFormatException
 import dev.johnbonjour.barotraumamodtool.Utils.importAndAppendNode
+import dev.johnbonjour.barotraumamodtool.Utils.toIterable
 import org.w3c.dom.Document
 import org.w3c.dom.Node
 
@@ -14,28 +15,34 @@ abstract class ItemsSubcommandBase : CliktCommand {
     constructor() : super()
     constructor(name: String) : super(name)
 
-    val depth: Int by option().int().default(1)
-        .help("Layers of parents until <Item>; should be >= 1; defaults to 1")
+    val isScanOverride: Boolean by option("--scan-override").boolean().default(false)
+        .help("If set to `true`, scan for <Item> under `<document>/<Items>/<Override>`, otherwise under `<document>/<Items>`; defaults to `false`")
 
-    fun generateNotEnoughDepthException(): BadFormatException =
-        BadFormatException("The document does not meet the specified depth requirement!")
+    fun Document.retrieveAppropriateRoot(): Node {
+        val itemsNode = childNodes?.toIterable()?.find { it.nodeName.lowercase() == "items" }
 
-    fun retrieveAppropriateRoot(document: Document): Node {
-        var root: Node = document
-        repeat(depth) {
-            root = root.firstChild ?: throw generateNotEnoughDepthException()
-        }
+        val root =
+            if (isScanOverride) {
+                itemsNode
+            } else {
+                itemsNode?.childNodes?.toIterable()?.find { it.nodeName.lowercase() == "override" }
+            }
 
-        return root
+        return root ?: throw BadFormatException(if (isScanOverride) "Cannot find <Override> at second layer under <Items>!" else "Cannot find <Items> at top layer!")
     }
 
-    fun appendAppropriateRoot(newDocument: Document, originalDocument: Document): Node {
-        var firstChild: Node = originalDocument
-        var newRoot: Node = newDocument
-        repeat(depth) {
-            firstChild = firstChild.firstChild ?: throw generateNotEnoughDepthException()
-            newRoot = newRoot.importAndAppendNode(firstChild, false)
-        }
+    fun Document.importAndAppendAppropriateRoot(originalDocument: Document): Node {
+        val originalRoot = originalDocument.retrieveAppropriateRoot()
+
+        val newRoot =
+            if (isScanOverride) {
+                val newItemsNode = importAndAppendNode(originalRoot.parentNode, false)
+                val newRoot = newItemsNode.importAndAppendNode(originalRoot, false)
+
+                newRoot
+            } else {
+                importAndAppendNode(originalRoot, false)
+            }
 
         return newRoot
     }

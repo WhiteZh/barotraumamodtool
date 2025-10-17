@@ -19,14 +19,14 @@ internal class FilterCommand : ItemsSubcommandBase("filter") {
 
     override fun run() {
         val document = retrieveDocument()
-        val root = retrieveAppropriateRoot(document)
+        val root = document.retrieveAppropriateRoot()
 
         val qualifiedItems = root.childNodes.toList()
             .filter { node -> node.childNodes.toList().any { node -> node.nodeName == property } }
 
         val newDocument: Document = let {
             val newDocument = documentBuilder.newDocument()
-            val newRoot = appendAppropriateRoot(newDocument, document)
+            val newRoot = newDocument.importAndAppendAppropriateRoot(document)
             qualifiedItems.forEach { node -> newRoot.importAndAppendNode(node, true) }
 
             newDocument

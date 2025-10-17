@@ -88,6 +88,8 @@ object Utils {
         override fun hasNext(): Boolean = i < length
     }
 
+    fun NodeList.toIterable(): Iterable<Node> = Iterable { this.iterator() }
+
     fun Node.retrieveThisAndAllChildNodes(buffer: MutableList<Node>) {
         buffer.add(this)
 
