@@ -11,10 +11,7 @@ import dev.johnbonjour.barotraumamodtool.Utils.toIterable
 import org.w3c.dom.Document
 import org.w3c.dom.Node
 
-abstract class ItemsSubcommandBase : CliktCommand {
-    constructor() : super()
-    constructor(name: String) : super(name)
-
+internal abstract class ItemsSubcommandBase(name: String) : CliktCommand(name) {
     val isScanOverride: Boolean by option("--scan-override").boolean().default(false)
         .help("If set to `true`, scan for <Item> under `<document>/<Items>/<Override>`, otherwise under `<document>/<Items>`; defaults to `false`")
 

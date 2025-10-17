@@ -1,6 +1,5 @@
 package dev.johnbonjour.barotraumamodtool.command.resources
 
-import com.github.ajalt.clikt.core.CliktCommand
 import com.github.ajalt.clikt.core.Context
 import com.github.ajalt.clikt.parameters.arguments.argument
 import com.github.ajalt.clikt.parameters.arguments.convert
@@ -14,7 +13,7 @@ import org.w3c.dom.Element
 import kotlin.sequences.forEach
 
 
-internal class ReplaceCommand : CliktCommand("replace") {
+internal class ReplaceCommand : ResourcesSubcommandBase("replace") {
     val keyValueJson: Map<String, String> by argument("map-location").file()
         .convert { file -> Json.decodeFromString<Map<String, String>>(file.readText()) }
         .help("The path to a json file of a single map with keys being the original resource paths and their corresponding values being the new resource paths")
