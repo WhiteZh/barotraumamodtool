@@ -25,14 +25,6 @@ object Utils {
 
     class WtfException : AssertionError("wtf")
 
-    sealed interface XMLResource {
-        val resource: String
-
-        data class Texture(override val resource: String) : XMLResource
-
-        data class File(override val resource: String) : XMLResource
-    }
-
     fun retrieveDocument(): Document = documentBuilder.parse(System.`in`)
 
     fun Document.transformToString(): String = StringWriter()
