@@ -7,7 +7,7 @@ import com.github.ajalt.clikt.parameters.options.option
 import com.github.ajalt.clikt.parameters.types.boolean
 import dev.johnbonjour.barotraumamodtool.Utils.BadFormatException
 import dev.johnbonjour.barotraumamodtool.Utils.importAndAppendNode
-import dev.johnbonjour.barotraumamodtool.Utils.toIterable
+import dev.johnbonjour.barotraumamodtool.Utils.asIterable
 import org.w3c.dom.Document
 import org.w3c.dom.Node
 
@@ -16,13 +16,13 @@ internal abstract class ItemsSubcommandBase(name: String) : CliktCommand(name) {
         .help("If set to `true`, scan for <Item> under `<document>/<Items>/<Override>`, otherwise under `<document>/<Items>`; defaults to `false`")
 
     fun Document.retrieveAppropriateRoot(): Node {
-        val itemsNode = childNodes?.toIterable()?.find { it.nodeName.lowercase() == "items" }
+        val itemsNode = childNodes?.asIterable()?.find { it.nodeName.lowercase() == "items" }
 
         val root =
             if (isScanOverride) {
                 itemsNode
             } else {
-                itemsNode?.childNodes?.toIterable()?.find { it.nodeName.lowercase() == "override" }
+                itemsNode?.childNodes?.asIterable()?.find { it.nodeName.lowercase() == "override" }
             }
 
         return root ?: throw BadFormatException(if (isScanOverride) "Cannot find <Override> at second layer under <Items>!" else "Cannot find <Items> at top layer!")
