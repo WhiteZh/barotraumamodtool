@@ -13,6 +13,9 @@ import javax.xml.transform.dom.DOMSource
 import javax.xml.transform.stream.StreamResult
 
 object Utils {
+    val validAttributeNameModifiers =
+        listOf<(String) -> String>(String::lowercase, String::uppercase, String::capitalize)
+
     val documentBuilder: DocumentBuilder = DocumentBuilderFactory
         .newInstance()
         .newDocumentBuilder()

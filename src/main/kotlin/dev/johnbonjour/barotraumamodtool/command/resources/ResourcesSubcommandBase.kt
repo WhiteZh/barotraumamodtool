@@ -1,18 +1,16 @@
 package dev.johnbonjour.barotraumamodtool.command.resources
 
 import com.github.ajalt.clikt.core.CliktCommand
+import dev.johnbonjour.barotraumamodtool.Utils
 import dev.johnbonjour.barotraumamodtool.Utils.getAttributeOrNull
 import org.w3c.dom.Element
 
 internal abstract class ResourcesSubcommandBase(name: String) : CliktCommand(name) {
     companion object {
-        val validAttributeNameModifiers =
-            listOf<(String) -> String>(String::lowercase, String::uppercase, String::capitalize)
-
-        val validTextureAttributeNames = validAttributeNameModifiers
+        val validTextureAttributeNames = Utils.validAttributeNameModifiers
             .map { it("texture") }
 
-        val validFileAttributeNames = validAttributeNameModifiers
+        val validFileAttributeNames = Utils.validAttributeNameModifiers
             .map { it("file") }
 
         fun Element.getTheTextureAttribute(): String? = validTextureAttributeNames
