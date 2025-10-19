@@ -1,7 +1,7 @@
 package dev.johnbonjour.barotraumamodtool.command.resources
 
 import com.github.ajalt.clikt.core.Context
-import dev.johnbonjour.barotraumamodtool.Utils.retrieveDocument
+import dev.johnbonjour.barotraumamodtool.Utils
 import dev.johnbonjour.barotraumamodtool.Utils.retrieveThisAndAllChildNodes
 import org.w3c.dom.Element
 
@@ -10,7 +10,7 @@ internal class FetchCommand : ResourcesSubcommandBase("fetch") {
     override fun help(context: Context): String = "Fetch all the textures and files mentioned in the xml"
 
     override fun run() {
-        val document = retrieveDocument()
+        val document = Utils.retrieveDocument()
         val resources: Set<String> = document
             .retrieveThisAndAllChildNodes()
             .asSequence()

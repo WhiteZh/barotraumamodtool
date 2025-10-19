@@ -5,7 +5,7 @@ import com.github.ajalt.clikt.parameters.arguments.argument
 import com.github.ajalt.clikt.parameters.arguments.convert
 import com.github.ajalt.clikt.parameters.arguments.help
 import com.github.ajalt.clikt.parameters.types.file
-import dev.johnbonjour.barotraumamodtool.Utils.retrieveDocument
+import dev.johnbonjour.barotraumamodtool.Utils
 import dev.johnbonjour.barotraumamodtool.Utils.retrieveThisAndAllChildNodes
 import dev.johnbonjour.barotraumamodtool.Utils.transformToString
 import kotlinx.serialization.json.Json
@@ -21,7 +21,7 @@ internal class ReplaceCommand : ResourcesSubcommandBase("replace") {
     override fun help(context: Context): String = "Replace some resource paths with new ones"
 
     override fun run() {
-        val document = retrieveDocument()
+        val document = Utils.retrieveDocument()
         document.retrieveThisAndAllChildNodes()
             .asSequence()
             .mapNotNull { it as? Element }
