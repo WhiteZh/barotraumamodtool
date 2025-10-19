@@ -16,6 +16,13 @@ object Utils {
     val validAttributeNameModifiers =
         listOf<(String) -> String>(String::lowercase, String::uppercase, String::capitalize)
 
+    fun createGetSpecificAttributeExtFunc(attribute: String): Element.() -> String? = object : (Element) -> String? {
+        val validAttributeNames = validAttributeNameModifiers.map { it(attribute) }
+
+        override fun invoke(element: Element): String? = validAttributeNames
+            .fold(null) { acc, attribute -> acc ?: element.getAttributeOrNull(attribute) }
+    }
+
     val documentBuilder: DocumentBuilder = DocumentBuilderFactory
         .newInstance()
         .newDocumentBuilder()
