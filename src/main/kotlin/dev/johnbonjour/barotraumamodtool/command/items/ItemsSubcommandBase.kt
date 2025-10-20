@@ -5,13 +5,19 @@ import com.github.ajalt.clikt.parameters.options.default
 import com.github.ajalt.clikt.parameters.options.help
 import com.github.ajalt.clikt.parameters.options.option
 import com.github.ajalt.clikt.parameters.types.boolean
+import dev.johnbonjour.barotraumamodtool.Utils
 import dev.johnbonjour.barotraumamodtool.Utils.BadFormatException
 import dev.johnbonjour.barotraumamodtool.Utils.importAndAppendNode
 import dev.johnbonjour.barotraumamodtool.Utils.asIterable
 import org.w3c.dom.Document
+import org.w3c.dom.Element
 import org.w3c.dom.Node
 
 internal abstract class ItemsSubcommandBase(name: String) : CliktCommand(name) {
+    companion object {
+        val getTheIdentifierAttribute: Element.() -> String? = Utils.createGetSpecificAttributeExtFunc("identifier")
+    }
+
     val isScanOverride: Boolean by option("--scan-override").boolean().default(false)
         .help("If set to `true`, scan for <Item> under `<document>/<Items>/<Override>`, otherwise under `<document>/<Items>`; defaults to `false`")
 

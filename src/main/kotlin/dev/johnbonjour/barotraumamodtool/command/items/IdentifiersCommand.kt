@@ -6,11 +6,9 @@ import dev.johnbonjour.barotraumamodtool.Utils.asIterable
 import org.w3c.dom.Element
 
 internal class IdentifiersCommand : ItemsSubcommandBase("identifiers") {
-    companion object {
-        val getTheIdentifierAttribute: Element.() -> String? = Utils.createGetSpecificAttributeExtFunc("identifier")
-    }
 
-    override fun help(context: Context): String = "Print, one per line, the identifiers of each item within the document."
+    override fun help(context: Context): String =
+        "Print, one per line, the identifiers of each item within the document."
 
     override fun run() {
         val document = Utils.retrieveDocument()
