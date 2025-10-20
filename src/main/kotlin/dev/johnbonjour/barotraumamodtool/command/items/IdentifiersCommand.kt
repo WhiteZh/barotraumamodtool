@@ -27,6 +27,6 @@ internal class IdentifiersCommand : ItemsSubcommandBase("identifiers") {
             }
             .apply { sort() }
 
-        identifiers.forEach { println(it) }
+        echo(identifiers.joinToString("\n"))
     }
 }
