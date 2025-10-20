@@ -2,6 +2,7 @@ package dev.johnbonjour.barotraumamodtool.command.items
 
 import com.github.ajalt.clikt.core.CliktCommand
 import com.github.ajalt.clikt.parameters.options.default
+import com.github.ajalt.clikt.parameters.options.flag
 import com.github.ajalt.clikt.parameters.options.help
 import com.github.ajalt.clikt.parameters.options.option
 import com.github.ajalt.clikt.parameters.types.boolean
@@ -18,8 +19,8 @@ internal abstract class ItemsSubcommandBase(name: String) : CliktCommand(name) {
         val getTheIdentifierAttribute: Element.() -> String? = Utils.createGetSpecificAttributeExtFunc("identifier")
     }
 
-    val isScanOverride: Boolean by option("--scan-override").boolean().default(false)
-        .help("If set to `true`, scan for <Item> under `<document>/<Items>/<Override>`, otherwise under `<document>/<Items>`; defaults to `false`")
+    val isScanOverride: Boolean by option("--scan-override").flag()
+        .help("If set, scan for <Item> under `<document>/<Items>/<Override>`, otherwise under `<document>/<Items>`")
 
     fun Document.retrieveAppropriateRoot(): Node {
         val itemsNode = childNodes?.asIterable()?.find { it.nodeName.lowercase() == "items" }
