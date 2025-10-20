@@ -27,9 +27,9 @@ internal abstract class ItemsSubcommandBase(name: String) : CliktCommand(name) {
 
         val root =
             if (isScanOverride) {
-                itemsNode
-            } else {
                 itemsNode?.childNodes?.asIterable()?.find { it.nodeName.lowercase() == "override" }
+            } else {
+                itemsNode
             }
 
         return root ?: throw BadFormatException(if (isScanOverride) "Cannot find <Override> at second layer under <Items>!" else "Cannot find <Items> at top layer!")
