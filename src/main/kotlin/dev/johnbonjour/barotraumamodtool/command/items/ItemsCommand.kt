@@ -5,6 +5,6 @@ import com.github.ajalt.clikt.core.subcommands
 
 internal class ItemsCommand : NoOpCliktCommand("items") {
     init {
-        subcommands(FilterCommand(), IdentifiersCommand())
+        subcommands(FilterCommand(), IdentifiersCommand(), SelectCommand())
     }
 }
