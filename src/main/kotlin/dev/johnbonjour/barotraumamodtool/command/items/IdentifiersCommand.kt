@@ -14,19 +14,12 @@ internal class IdentifiersCommand : ItemsSubcommandBase("identifiers") {
         val document = Utils.retrieveDocument()
         val root = document.retrieveAppropriateRoot()
 
-        val identifiers: List<String> = root.childNodes.asIterable().asSequence()
+        val output = root.childNodes.asIterable().asSequence()
             .mapNotNull { node -> node as? Element }
-            .fold(mutableListOf<String>()) { acc, element ->
-                val identifier = element.getTheIdentifierAttribute()
+            .mapNotNull { it.getTheIdentifierAttribute() }
+            .sorted()
+            .joinToString("\n")
 
-                if (identifier != null) {
-                    acc.add(identifier)
-                }
-
-                acc
-            }
-            .apply { sort() }
-
-        echo(identifiers.joinToString("\n"))
+        echo(output)
     }
 }
