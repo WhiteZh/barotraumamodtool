@@ -10,11 +10,12 @@ import dev.johnbonjour.barotraumamodtool.Utils
 import dev.johnbonjour.barotraumamodtool.Utils.BadFormatException
 import dev.johnbonjour.barotraumamodtool.Utils.importAndAppendNode
 import dev.johnbonjour.barotraumamodtool.Utils.asIterable
+import dev.johnbonjour.barotraumamodtool.command.ToolSubcommandBase
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 import org.w3c.dom.Node
 
-internal abstract class ItemsSubcommandBase(name: String) : CliktCommand(name) {
+internal abstract class ItemsSubcommandBase(name: String) : ToolSubcommandBase(name) {
     companion object {
         val getTheIdentifierAttribute: Element.() -> String? = Utils.createGetSpecificAttributeExtFunc("identifier")
     }
