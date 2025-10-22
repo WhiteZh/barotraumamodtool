@@ -11,9 +11,6 @@ internal abstract class DataSubcommandBase(name: String) : ItemsSubcommandBase(n
 
         val getTheStrengthAttribute: Element.() -> String? = Utils.createGetSpecificAttributeExtFunc("strength")
 
-        val getTheChanceAttribute: Element.() -> String? = Utils.createGetSpecificAttributeExtFunc("chance")
+        val getTheProbabilityAttribute: Element.() -> String? = Utils.createGetSpecificAttributeExtFunc("probability")
     }
-
-    @Serializable
-    data class AfflictionRecord(val identifier: String, val strength: Double, val chance: Double)
 }
