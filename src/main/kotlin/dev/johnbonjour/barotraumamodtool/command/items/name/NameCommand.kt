@@ -1,9 +1,9 @@
-package dev.johnbonjour.barotraumamodtool.command.items.names
+package dev.johnbonjour.barotraumamodtool.command.items.name
 
 import com.github.ajalt.clikt.core.NoOpCliktCommand
 import com.github.ajalt.clikt.core.subcommands
 
-class NamesCommand : NoOpCliktCommand("names") {
+class NameCommand : NoOpCliktCommand("name") {
     init {
         subcommands(
             AddCommand(),

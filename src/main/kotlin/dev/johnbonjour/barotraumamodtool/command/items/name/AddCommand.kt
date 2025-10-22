@@ -1,11 +1,11 @@
-package dev.johnbonjour.barotraumamodtool.command.items.names
+package dev.johnbonjour.barotraumamodtool.command.items.name
 
 import dev.johnbonjour.barotraumamodtool.Utils
 import dev.johnbonjour.barotraumamodtool.Utils.asIterable
 import dev.johnbonjour.barotraumamodtool.Utils.transformToString
 import org.w3c.dom.Element
 
-class AddCommand : NamesSubcommandBase("add") {
+class AddCommand : NameSubcommandBase("add") {
 
     fun autofillNamesFromIdentifiers(elements: Sequence<Element>) {
         elements.forEach { element ->

@@ -3,7 +3,7 @@ package dev.johnbonjour.barotraumamodtool.command.items
 import com.github.ajalt.clikt.core.NoOpCliktCommand
 import com.github.ajalt.clikt.core.subcommands
 import dev.johnbonjour.barotraumamodtool.command.items.data.DataCommand
-import dev.johnbonjour.barotraumamodtool.command.items.names.NamesCommand
+import dev.johnbonjour.barotraumamodtool.command.items.name.NameCommand
 
 class ItemsCommand : NoOpCliktCommand("items") {
     init {
@@ -12,7 +12,7 @@ class ItemsCommand : NoOpCliktCommand("items") {
             IdentifiersCommand(),
             SelectCommand(),
             DataCommand(),
-            NamesCommand(),
+            NameCommand(),
         )
     }
 }

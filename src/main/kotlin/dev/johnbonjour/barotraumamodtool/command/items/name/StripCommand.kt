@@ -1,11 +1,11 @@
-package dev.johnbonjour.barotraumamodtool.command.items.names
+package dev.johnbonjour.barotraumamodtool.command.items.name
 
 import dev.johnbonjour.barotraumamodtool.Utils
 import dev.johnbonjour.barotraumamodtool.Utils.asIterable
 import dev.johnbonjour.barotraumamodtool.Utils.transformToString
 import org.w3c.dom.Element
 
-class StripCommand : NamesSubcommandBase("strip") {
+class StripCommand : NameSubcommandBase("strip") {
 
     fun stripGeneratedNames(elements: Sequence<Element>) {
         elements.forEach { element ->
