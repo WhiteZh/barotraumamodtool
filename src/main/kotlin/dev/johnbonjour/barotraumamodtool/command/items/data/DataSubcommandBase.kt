@@ -9,8 +9,6 @@ internal abstract class DataSubcommandBase(name: String) : ItemsSubcommandBase(n
 
     companion object {
 
-        val getTheStrengthAttribute: Element.() -> String? = Utils.createGetSpecificAttributeExtFunc("strength")
-
         val getTheProbabilityAttribute: Element.() -> String? = Utils.createGetSpecificAttributeExtFunc("probability")
     }
 }

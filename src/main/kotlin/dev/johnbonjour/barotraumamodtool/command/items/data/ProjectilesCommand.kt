@@ -8,6 +8,8 @@ import org.w3c.dom.Element
 
 internal class ProjectilesCommand : DataSubcommandBase("projectiles") {
     companion object {
+        val getTheStrengthAttribute: Element.() -> String? = Utils.createGetSpecificAttributeExtFunc("strength")
+
         val getThePenetrationAttribute: Element.() -> String? = Utils.createGetSpecificAttributeExtFunc("penetration")
 
         val getTheStructureDamageAttribute: Element.() -> String? =
