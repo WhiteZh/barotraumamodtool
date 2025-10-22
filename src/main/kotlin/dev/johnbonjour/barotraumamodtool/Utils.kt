@@ -23,6 +23,16 @@ object Utils {
             .fold(null) { acc, attribute -> acc ?: element.getAttributeOrNull(attribute) }
     }
 
+    /**
+     * @return `(attributeValue, attributeName)`
+     */
+    fun createGetSpecificAttributeWithNameExtFunc(attribute: String): Element.() -> Pair<String, String>? = object : (Element) -> Pair<String, String>? {
+        val validAttributeNames = validAttributeNameModifiers.map { it(attribute) }
+
+        override fun invoke(element: Element): Pair<String, String>? = validAttributeNames
+            .fold(null) { acc, attribute -> acc ?: element.getAttributeOrNull(attribute)?.to(attribute) }
+    }
+
     val documentBuilder: DocumentBuilder = DocumentBuilderFactory
         .newInstance()
         .newDocumentBuilder()
