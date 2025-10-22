@@ -3,11 +3,15 @@ package dev.johnbonjour.barotraumamodtool.command
 import com.github.ajalt.clikt.core.Context
 import com.github.ajalt.clikt.core.NoOpCliktCommand
 import com.github.ajalt.clikt.core.subcommands
+import com.github.ajalt.clikt.parameters.options.versionOption
+import dev.johnbonjour.barotraumamodtool.BuildConfig
 import dev.johnbonjour.barotraumamodtool.command.items.ItemsCommand
 import dev.johnbonjour.barotraumamodtool.command.resources.ResourcesCommand
 
 class ToolCommand : NoOpCliktCommand() {
     init {
+        versionOption(BuildConfig.APP_VERSION)
+
         subcommands(ItemsCommand(), ResourcesCommand())
     }
 
