@@ -8,12 +8,12 @@ plugins {
 }
 
 group = "dev.johnbonjour"
-version = "1.3.0"
+version = "1.3.1"
 
 val mainClass = "${group}.${rootProject.name}.MainKt"
 
 buildConfig {
-    buildConfigField("APP_VERSION", provider { "\"${project.version}\"" })
+    buildConfigField("APP_VERSION", provider { "${project.version}" })
 }
 
 repositories {
