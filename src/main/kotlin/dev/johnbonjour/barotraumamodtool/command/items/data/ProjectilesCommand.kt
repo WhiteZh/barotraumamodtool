@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.w3c.dom.Element
 
-internal class ProjectilesCommand : DataSubcommandBase("projectiles") {
+class ProjectilesCommand : DataSubcommandBase("projectiles") {
     companion object {
         val getTheStrengthAttribute: Element.() -> String? = Utils.createGetSpecificAttributeExtFunc("strength")
 

@@ -5,7 +5,7 @@ import dev.johnbonjour.barotraumamodtool.Utils
 import dev.johnbonjour.barotraumamodtool.Utils.asIterable
 import org.w3c.dom.Element
 
-internal class IdentifiersCommand : ItemsSubcommandBase("identifiers") {
+class IdentifiersCommand : ItemsSubcommandBase("identifiers") {
 
     override fun help(context: Context): String =
         "Print, one per line, the identifiers of each item within the document."

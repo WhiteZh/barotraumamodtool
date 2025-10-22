@@ -5,7 +5,7 @@ import dev.johnbonjour.barotraumamodtool.command.items.ItemsSubcommandBase
 import kotlinx.serialization.Serializable
 import org.w3c.dom.Element
 
-internal abstract class DataSubcommandBase(name: String) : ItemsSubcommandBase(name) {
+abstract class DataSubcommandBase(name: String) : ItemsSubcommandBase(name) {
 
     companion object {
 

@@ -13,7 +13,7 @@ import org.w3c.dom.Element
 import kotlin.sequences.forEach
 
 
-internal class ReplaceCommand : ResourcesSubcommandBase("replace") {
+class ReplaceCommand : ResourcesSubcommandBase("replace") {
     val keyValueJson: Map<String, String> by argument("map-location").file()
         .convert { file -> Json.decodeFromString<Map<String, String>>(file.readText()) }
         .help("The path to a json file of a single map with keys being the original resource paths and their corresponding values being the new resource paths")

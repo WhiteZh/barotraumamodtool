@@ -10,7 +10,7 @@ import dev.johnbonjour.barotraumamodtool.Utils.importAndAppendNode
 import dev.johnbonjour.barotraumamodtool.Utils.transformToString
 import org.w3c.dom.Document
 
-internal class FilterCommand : ItemsSubcommandBase("filter") {
+class FilterCommand : ItemsSubcommandBase("filter") {
     val property: String by argument().convert { it.trim() }
         .help("The tag name of the child node that a qualified <Item> must have")
 

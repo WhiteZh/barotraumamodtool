@@ -4,7 +4,7 @@ import dev.johnbonjour.barotraumamodtool.Utils
 import dev.johnbonjour.barotraumamodtool.command.items.ItemsSubcommandBase
 import org.w3c.dom.Element
 
-internal abstract class NamesSubcommandBase(name: String) : ItemsSubcommandBase(name) {
+abstract class NamesSubcommandBase(name: String) : ItemsSubcommandBase(name) {
     companion object {
         val getTheNameAttribute: Element.() -> String? = Utils.createGetSpecificAttributeExtFunc("name")
 

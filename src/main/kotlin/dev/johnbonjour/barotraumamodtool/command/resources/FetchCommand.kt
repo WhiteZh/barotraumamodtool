@@ -6,7 +6,7 @@ import dev.johnbonjour.barotraumamodtool.Utils.retrieveThisAndAllChildNodes
 import org.w3c.dom.Element
 
 
-internal class FetchCommand : ResourcesSubcommandBase("fetch") {
+class FetchCommand : ResourcesSubcommandBase("fetch") {
     override fun help(context: Context): String = "Fetch all the textures and files mentioned in the xml"
 
     override fun run() {

@@ -6,7 +6,7 @@ import dev.johnbonjour.barotraumamodtool.Utils.getAttributeOrNull
 import dev.johnbonjour.barotraumamodtool.command.ToolSubcommandBase
 import org.w3c.dom.Element
 
-internal abstract class ResourcesSubcommandBase(name: String) : ToolSubcommandBase(name) {
+abstract class ResourcesSubcommandBase(name: String) : ToolSubcommandBase(name) {
     companion object {
         val validTextureAttributeNames = Utils.validAttributeNameModifiers
             .map { it("texture") }

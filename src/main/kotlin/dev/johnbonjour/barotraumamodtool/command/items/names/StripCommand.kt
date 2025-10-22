@@ -5,7 +5,7 @@ import dev.johnbonjour.barotraumamodtool.Utils.asIterable
 import dev.johnbonjour.barotraumamodtool.Utils.transformToString
 import org.w3c.dom.Element
 
-internal class StripCommand : NamesSubcommandBase("strip") {
+class StripCommand : NamesSubcommandBase("strip") {
 
     fun stripGeneratedNames(elements: Sequence<Element>) {
         elements.forEach { element ->

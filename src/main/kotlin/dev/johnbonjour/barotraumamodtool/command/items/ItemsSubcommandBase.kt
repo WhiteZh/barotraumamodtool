@@ -15,7 +15,7 @@ import org.w3c.dom.Document
 import org.w3c.dom.Element
 import org.w3c.dom.Node
 
-internal abstract class ItemsSubcommandBase(name: String) : ToolSubcommandBase(name) {
+abstract class ItemsSubcommandBase(name: String) : ToolSubcommandBase(name) {
     companion object {
         val getTheIdentifierAttribute: Element.() -> String? = Utils.createGetSpecificAttributeExtFunc("identifier")
     }

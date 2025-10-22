@@ -13,7 +13,7 @@ import kotlinx.serialization.json.Json
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
-internal class SelectCommand : ItemsSubcommandBase("select") {
+class SelectCommand : ItemsSubcommandBase("select") {
     val selectedIdentifiers: Set<String> by argument("list-location").file()
         .convert { file -> Json.decodeFromString<Set<String>>(file.readText()) }
         .help("The path to a json file of a single list containing the selected identifiers")

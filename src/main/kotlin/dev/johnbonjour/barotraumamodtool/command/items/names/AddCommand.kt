@@ -5,7 +5,7 @@ import dev.johnbonjour.barotraumamodtool.Utils.asIterable
 import dev.johnbonjour.barotraumamodtool.Utils.transformToString
 import org.w3c.dom.Element
 
-internal class AddCommand : NamesSubcommandBase("add") {
+class AddCommand : NamesSubcommandBase("add") {
 
     fun autofillNamesFromIdentifiers(elements: Sequence<Element>) {
         elements.forEach { element ->
