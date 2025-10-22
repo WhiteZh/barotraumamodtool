@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "dev.johnbonjour"
-version = "1.3.0-WIP"
+version = "1.3.0"
 
 val mainClass = "${group}.${rootProject.name}.MainKt"
 
